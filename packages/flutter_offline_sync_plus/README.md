@@ -1,7 +1,7 @@
 # flutter_offline_sync_plus
 
 <p align="center">
-  <img src="screenshots/hero.png" alt="Flutter offline sync — phone, local database, and offline indicator" width="320" />
+  <img src="https://lidhincs.github.io/flutter_offline_sync/hero.png" alt="Flutter offline sync — phone, local database, and offline indicator" width="320" />
 </p>
 
 [![pub package](https://img.shields.io/pub/v/flutter_offline_sync_plus.svg)](https://pub.dev/packages/flutter_offline_sync_plus)

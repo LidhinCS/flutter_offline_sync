@@ -4,7 +4,7 @@
   <img src="docs/public/hero.png" alt="Flutter offline sync — phone, local database, and offline indicator" width="420" />
 </p>
 
-Offline-first sync for Flutter/Dart: **push** write queue, **pull** coordinator, Flutter adapters, and optional UI widgets.
+Offline-first sync for Flutter/Dart: **push** write queue, **pull** coordinator, Flutter adapters, and optional UI — or one dependency via **`flutter_offline_sync_plus`**.
 
 📖 **[Documentation](https://lidhincs.github.io/flutter_offline_sync/)** · [GitHub](https://github.com/LidhinCS/flutter_offline_sync) · [Changelog](https://lidhincs.github.io/flutter_offline_sync/changelog)
 
@@ -56,6 +56,14 @@ cd docs && npm install && npm run dev
 ```
 
 ## Examples
+
+Full-stack sample:
+
+```bash
+cd examples/notes_app && flutter pub get && flutter run
+```
+
+Per-package examples:
 
 ```bash
 cd packages/flutter_offline_sync_core/example && flutter run
