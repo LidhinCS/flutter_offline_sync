@@ -2,9 +2,9 @@
 layout: home
 
 hero:
-  name: flutter_offline_sync
+  name: flutter_offline_sync_plus
   text: Offline-first sync for Flutter
-  tagline: Queue offline writes, retry with dependencies, and pull server data into your local database — without replacing your app architecture.
+  tagline: Queue offline writes, retry with dependencies, and pull server data into your local database — without replacing your app architecture. One dependency for push, pull, and UI.
   image:
     src: /hero.png
     alt: Flutter offline sync — phone, local database, and offline indicator

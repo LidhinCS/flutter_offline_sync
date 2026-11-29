@@ -2,7 +2,7 @@
 
 Build offline-first Flutter apps without building your own synchronization infrastructure.
 
-**flutter_offline_sync** helps you queue API writes while offline, retry failed operations, execute dependent tasks in order, and synchronize server data into your local database with resumable pagination.
+**flutter_offline_sync_plus** (and the modular `flutter_offline_sync_*` packages) help you queue API writes while offline, retry failed operations, execute dependent tasks in order, and synchronize server data into your local database with resumable pagination.
 
 You control your database, API clients, business logic, and application architecture. The packages handle the synchronization infrastructure.
 

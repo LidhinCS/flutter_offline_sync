@@ -8,9 +8,9 @@ const buyMeACoffeeButton =
 
 export default withMermaid(
   defineConfig({
-    title: 'flutter_offline_sync',
+    title: 'flutter_offline_sync_plus',
     description:
-      'Offline-first sync for Flutter: push write queue, pull coordinator, and UI widgets.',
+      'Offline-first sync for Flutter: push, pull, and UI in one dependency (flutter_offline_sync_plus).',
     base: '/flutter_offline_sync/',
     cleanUrls: true,
     // Keep the dark/light toggle, but prefer light for first-time visitors.
@@ -38,7 +38,7 @@ export default withMermaid(
       startOnLoad: false,
     },
     themeConfig: {
-      logo: { text: 'flutter_offline_sync' },
+      logo: { text: 'flutter_offline_sync_plus' },
       nav: [
         { text: 'Guide', link: '/guide/introduction', activeMatch: '/guide/' },
         { text: 'Packages', link: '/packages/', activeMatch: '/packages/' },

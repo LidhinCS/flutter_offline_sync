@@ -1,6 +1,6 @@
-# flutter_offline_sync documentation
+# flutter_offline_sync_plus documentation
 
-VitePress site for the flutter_offline_sync packages.
+VitePress site for the flutter_offline_sync suite (`flutter_offline_sync_plus` and modular packages).
 
 ## Local development
 
