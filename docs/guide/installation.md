@@ -8,6 +8,15 @@ Packages are published on [pub.dev](https://pub.dev).
 
 ## pub.dev (recommended)
 
+Full stack with one dependency:
+
+```yaml
+dependencies:
+  flutter_offline_sync_plus: ^0.1.2
+```
+
+Or pick modular packages:
+
 ```yaml
 dependencies:
   flutter_offline_sync_push: ^0.1.2
@@ -15,10 +24,11 @@ dependencies:
   flutter_offline_sync_ui: ^0.1.2 # optional
 ```
 
-`flutter_offline_sync_push` and `flutter_offline_sync_pull_flutter` **re-export** their core packages — you usually do not need separate `flutter_offline_sync_core` / `flutter_offline_sync_pull` entries unless you use core-only (tests, CLI).
+`flutter_offline_sync_plus`, `_push`, and `_pull_flutter` **re-export** their core packages — you usually do not need separate `flutter_offline_sync_core` / `flutter_offline_sync_pull` entries unless you use core-only (tests, CLI).
 
 | Package | pub.dev |
 | --- | --- |
+| `flutter_offline_sync_plus` | [pub.dev/packages/flutter_offline_sync_plus](https://pub.dev/packages/flutter_offline_sync_plus) |
 | `flutter_offline_sync_core` | [pub.dev/packages/flutter_offline_sync_core](https://pub.dev/packages/flutter_offline_sync_core) |
 | `flutter_offline_sync_push` | [pub.dev/packages/flutter_offline_sync_push](https://pub.dev/packages/flutter_offline_sync_push) |
 | `flutter_offline_sync_pull` | [pub.dev/packages/flutter_offline_sync_pull](https://pub.dev/packages/flutter_offline_sync_pull) |
@@ -74,6 +84,7 @@ Ensure your app uses a compatible Flutter / Dart SDK (see each package’s `pubs
 
 | Need | Add |
 | --- | --- |
+| Push + pull + UI | `flutter_offline_sync_plus` |
 | Offline writes only | `flutter_offline_sync_push` |
 | Server pull only | `flutter_offline_sync_pull_flutter` |
 | Job status UI | `flutter_offline_sync_ui` |

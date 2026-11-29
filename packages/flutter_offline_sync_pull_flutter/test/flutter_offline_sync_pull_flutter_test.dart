@@ -20,7 +20,7 @@ class _OncePullHandler extends PullStepHandler {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  PullCoordinator _coordinator({required void Function() onFetch}) {
+  PullCoordinator coordinator0({required void Function() onFetch}) {
     final db = PullDatabase.forTesting(NativeDatabase.memory());
     final registry = PullFeatureRegistry()
       ..register(
@@ -42,7 +42,7 @@ void main() {
     test('pulls when connectivity returns', () async {
       final connectivity = StreamController<List<ConnectivityResult>>();
       var pulls = 0;
-      final coordinator = _coordinator(onFetch: () => pulls++);
+      final coordinator = coordinator0(onFetch: () => pulls++);
 
       final trigger = ConnectivityPullTrigger.forTesting(
         coordinator,
@@ -63,7 +63,7 @@ void main() {
     test('runs coordinator via factory', () async {
       var pulls = 0;
       final result = await runBackgroundPull(() async {
-        return _coordinator(onFetch: () => pulls++);
+        return coordinator0(onFetch: () => pulls++);
       });
 
       expect(result, isTrue);
@@ -73,7 +73,7 @@ void main() {
 
   group('FlutterPullCoordinator', () {
     test('start and stop without error', () async {
-      final coordinator = _coordinator(onFetch: () {});
+      final coordinator = coordinator0(onFetch: () {});
       final flutterCoordinator = FlutterPullCoordinator(
         coordinator: coordinator,
       );

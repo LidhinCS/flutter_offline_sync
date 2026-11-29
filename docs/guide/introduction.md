@@ -79,13 +79,14 @@ Handlers you write bridge the two worlds: the package calls your handler → you
 
 | Capability | Package |
 | --- | --- |
+| Push + pull + UI in one dependency | `flutter_offline_sync_plus` |
 | Job/step write queue, `SyncEngine`, partial retry, conflicts | `flutter_offline_sync_core` |
 | Connectivity + Workmanager for push (re-exports core) | `flutter_offline_sync_push` |
 | Paginated / batch pull, checkpoints, `PullCoordinator` | `flutter_offline_sync_pull` |
 | Connectivity + Workmanager for pull (re-exports pull) | `flutter_offline_sync_pull_flutter` |
 | Badges, banners, job list tiles | `flutter_offline_sync_ui` (optional) |
 
-Most Flutter apps depend on **`flutter_offline_sync_push`** and/or **`flutter_offline_sync_pull_flutter`** — they re-export the core packages.
+Most Flutter apps can depend on **`flutter_offline_sync_plus`**, or on **`flutter_offline_sync_push`** / **`flutter_offline_sync_pull_flutter`** individually — they re-export the core packages.
 
 ## When to use it
 

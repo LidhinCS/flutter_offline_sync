@@ -6,12 +6,14 @@ Pick packages based on the direction of data — not on “sync” as a single b
 
 | Your need | Add |
 | --- | --- |
+| Full stack (push + pull + UI) | `flutter_offline_sync_plus` |
 | Queue offline **writes**, retry, multi-step API flows | `flutter_offline_sync_push` |
 | Download / refresh **server data** into local DB | `flutter_offline_sync_pull_flutter` |
-| Both directions | Both packages above |
+| Both directions (modular) | Both packages above |
 | Job status badges / banners / list tiles | `flutter_offline_sync_ui` (optional) |
 | Unit tests without Flutter plugins | `flutter_offline_sync_core` and/or `flutter_offline_sync_pull` |
 
+`flutter_offline_sync_plus` re-exports push, pull Flutter, and UI.  
 `flutter_offline_sync_push` re-exports `flutter_offline_sync_core`.  
 `flutter_offline_sync_pull_flutter` re-exports `flutter_offline_sync_pull`.
 

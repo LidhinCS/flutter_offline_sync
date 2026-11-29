@@ -2,12 +2,13 @@
 
 Aggregated release notes for **0.1.2**. Per-package details live in each package’s `CHANGELOG.md` on [pub.dev](https://pub.dev).
 
-## 0.1.2 — 2026-11-27
+## 0.1.2 — 2026-11-29
 
-Coordinated pub.dev score / metadata fix release for the full suite.
+Adds the convenience meta package and keeps the suite aligned.
 
 | Package | Version | pub.dev |
 | --- | --- | --- |
+| `flutter_offline_sync_plus` | 0.1.2 | [flutter_offline_sync_plus](https://pub.dev/packages/flutter_offline_sync_plus) |
 | `flutter_offline_sync_core` | 0.1.2 | [flutter_offline_sync_core](https://pub.dev/packages/flutter_offline_sync_core) |
 | `flutter_offline_sync_push` | 0.1.2 | [flutter_offline_sync_push](https://pub.dev/packages/flutter_offline_sync_push) |
 | `flutter_offline_sync_pull` | 0.1.2 | [flutter_offline_sync_pull](https://pub.dev/packages/flutter_offline_sync_pull) |
@@ -16,6 +17,7 @@ Coordinated pub.dev score / metadata fix release for the full suite.
 
 ### Highlights
 
+- New **`flutter_offline_sync_plus`** meta package (re-exports push + pull Flutter + UI)
 - Fix homepage / documentation URLs (`lidhincs.github.io`)
 - Shorten long pubspec descriptions
 - Drop obsolete `sqlite3_flutter_libs`; keep `sqlite3` 3.x

@@ -12,6 +12,7 @@ Offline-first sync for Flutter/Dart: **push** write queue, **pull** coordinator,
 
 | Package | Role | pub.dev |
 | --- | --- | --- |
+| [`flutter_offline_sync_plus`](packages/flutter_offline_sync_plus) | Convenience meta — push + pull + UI | [![pub](https://img.shields.io/pub/v/flutter_offline_sync_plus.svg)](https://pub.dev/packages/flutter_offline_sync_plus) |
 | [`flutter_offline_sync_core`](packages/flutter_offline_sync_core) | Write queue — jobs, steps, `SyncEngine` | [![pub](https://img.shields.io/pub/v/flutter_offline_sync_core.svg)](https://pub.dev/packages/flutter_offline_sync_core) |
 | [`flutter_offline_sync_push`](packages/flutter_offline_sync_push) | Workmanager + connectivity for push | [![pub](https://img.shields.io/pub/v/flutter_offline_sync_push.svg)](https://pub.dev/packages/flutter_offline_sync_push) |
 | [`flutter_offline_sync_pull`](packages/flutter_offline_sync_pull) | Pull coordinator — lists, batches, checkpoints | [![pub](https://img.shields.io/pub/v/flutter_offline_sync_pull.svg)](https://pub.dev/packages/flutter_offline_sync_pull) |
@@ -20,6 +21,15 @@ Offline-first sync for Flutter/Dart: **push** write queue, **pull** coordinator,
 
 ## Install
 
+Full stack (recommended for most apps):
+
+```yaml
+dependencies:
+  flutter_offline_sync_plus: ^0.1.2
+```
+
+Or pick modular packages:
+
 ```yaml
 dependencies:
   flutter_offline_sync_push: ^0.1.2
@@ -27,7 +37,7 @@ dependencies:
   flutter_offline_sync_ui: ^0.1.2 # optional
 ```
 
-`flutter_offline_sync_push` and `flutter_offline_sync_pull_flutter` re-export their core packages.
+`flutter_offline_sync_plus` / `_push` / `_pull_flutter` re-export their core packages.
 
 See the [installation guide](https://lidhincs.github.io/flutter_offline_sync/guide/installation) for details.
 

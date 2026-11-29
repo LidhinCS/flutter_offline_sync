@@ -1,0 +1,38 @@
+name: flutter_offline_sync_plus
+description: >
+  Convenience meta package: push, pull Flutter adapters, and UI widgets in one
+  dependency. Re-exports the modular flutter_offline_sync_* packages.
+version: 0.1.2
+resolution: workspace
+
+homepage: https://lidhincs.github.io/flutter_offline_sync/
+repository: https://github.com/LidhinCS/flutter_offline_sync
+issue_tracker: https://github.com/LidhinCS/flutter_offline_sync/issues
+documentation: https://lidhincs.github.io/flutter_offline_sync/guide/installation
+
+topics:
+  - offline
+  - sync
+  - flutter
+  - workmanager
+  - outbox
+
+screenshots:
+  - description: Offline-first Flutter sync — local database, sync, and offline connectivity.
+    path: screenshots/hero.png
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_offline_sync_push: ^0.1.2
+  flutter_offline_sync_pull_flutter: ^0.1.2
+  flutter_offline_sync_ui: ^0.1.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

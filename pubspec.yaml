@@ -8,6 +8,7 @@ workspace:
   - packages/flutter_offline_sync_pull
   - packages/flutter_offline_sync_pull_flutter
   - packages/flutter_offline_sync_push
+  - packages/flutter_offline_sync_plus
 dev_dependencies:
   melos: ^7.8.1
 
@@ -20,6 +21,7 @@ melos:
     flutter:
       - packages/flutter_offline_sync_push*
       - packages/flutter_offline_sync_ui
+      - packages/flutter_offline_sync_plus
 
   scripts:
     get:
@@ -30,7 +32,7 @@ melos:
       description: Static analysis in all workspace packages.
       run: |
         set -e
-        for pkg in flutter_offline_sync_core flutter_offline_sync_pull flutter_offline_sync_push flutter_offline_sync_pull_flutter flutter_offline_sync_ui; do
+        for pkg in flutter_offline_sync_core flutter_offline_sync_pull flutter_offline_sync_push flutter_offline_sync_pull_flutter flutter_offline_sync_ui flutter_offline_sync_plus; do
           echo "==> packages/$pkg"
           dart analyze "packages/$pkg"
         done
@@ -39,7 +41,7 @@ melos:
       description: Run tests in packages with a test directory.
       run: |
         set -e
-        for pkg in flutter_offline_sync_core flutter_offline_sync_pull flutter_offline_sync_push flutter_offline_sync_pull_flutter flutter_offline_sync_ui; do
+        for pkg in flutter_offline_sync_core flutter_offline_sync_pull flutter_offline_sync_push flutter_offline_sync_pull_flutter flutter_offline_sync_ui flutter_offline_sync_plus; do
           if [ -d "packages/$pkg/test" ]; then
             echo "==> packages/$pkg"
             (cd "packages/$pkg" && flutter test)

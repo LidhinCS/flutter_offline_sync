@@ -102,6 +102,10 @@ export default withMermaid(
             items: [
               { text: 'Overview', link: '/packages/' },
               {
+                text: 'flutter_offline_sync_plus',
+                link: '/packages/flutter_offline_sync_plus',
+              },
+              {
                 text: 'flutter_offline_sync_core',
                 link: '/packages/flutter_offline_sync_core',
               },

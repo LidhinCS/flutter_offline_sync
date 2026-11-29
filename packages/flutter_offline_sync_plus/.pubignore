@@ -1,0 +1,10 @@
+# Build / tool artifacts
+.build/
+build/
+**/.dart_tool/
+**/.packages
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/melos_*.iml
+**/.DS_Store
+**/*.iml
