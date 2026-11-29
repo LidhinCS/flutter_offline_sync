@@ -20,6 +20,8 @@ dependencies:
   flutter_offline_sync_push: ^0.1.2
 ```
 
+Need pull + UI too? Use [`flutter_offline_sync_plus`](https://pub.dev/packages/flutter_offline_sync_plus) instead.
+
 ## Quick start
 
 ```dart

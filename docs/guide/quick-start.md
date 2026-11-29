@@ -5,7 +5,7 @@ Goal: enqueue one offline write, then flush it with `SyncEngine.syncAll()`.
 This page uses **push only** (`flutter_offline_sync_push`). No Workmanager, DI framework, or multi-step DAG yet.
 
 ::: tip
-For a full app with App DB + push + pull + UI, run [`examples/notes_app`](/examples/).
+For push + pull + UI in one dependency, use [`flutter_offline_sync_plus`](/packages/flutter_offline_sync_plus). For a full sample app, run [`examples/notes_app`](/examples/).
 :::
 
 ## Prerequisites

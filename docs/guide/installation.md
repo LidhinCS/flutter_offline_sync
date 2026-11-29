@@ -37,7 +37,20 @@ dependencies:
 
 ## Git dependency (optional)
 
-Pin a **tag or commit**, not a moving branch, for production apps:
+Pin a **tag or commit**, not a moving branch, for production apps.
+
+Full stack:
+
+```yaml
+dependencies:
+  flutter_offline_sync_plus:
+    git:
+      url: https://github.com/LidhinCS/flutter_offline_sync.git
+      ref: v0.1.2
+      path: packages/flutter_offline_sync_plus
+```
+
+Or modular packages:
 
 ```yaml
 dependencies:
@@ -77,6 +90,8 @@ Flutter adapters bring:
 - `workmanager`
 - `connectivity_plus`
 - Drift / SQLite (via core packages)
+
+`flutter_offline_sync_plus` / `flutter_offline_sync_ui` also require Flutter `>=3.47` and `material_ui`.
 
 Ensure your app uses a compatible Flutter / Dart SDK (see each package’s `pubspec.yaml`).
 

@@ -35,9 +35,16 @@ Start here: [Pull](/guide/pull).
 
 ## Full stack
 
-Most offline-first apps need **both**:
+Most offline-first apps need **both** directions. Prefer the meta package:
 
-1. **Push** first on reconnect — flush local writes (`engine.syncAll()`)
+```yaml
+dependencies:
+  flutter_offline_sync_plus: ^0.1.2
+```
+
+That re-exports push, pull Flutter, and UI. On reconnect:
+
+1. **Push** first — flush local writes (`engine.syncAll()`)
 2. **Pull** second — refresh from server (`pullCoordinator.runAll()`)
 
 That order avoids overwriting local pending work with a stale server snapshot. See [Architecture](/guide/architecture).
