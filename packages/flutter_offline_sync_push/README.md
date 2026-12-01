@@ -11,13 +11,14 @@ package owns everything that needs `flutter`, `workmanager`, or
 `connectivity_plus`.
 
 **Docs:** [Foreground & background](https://lidhincs.github.io/flutter_offline_sync/guide/foreground-background) ·
+[Merge policies](https://lidhincs.github.io/flutter_offline_sync/guide/merge-policies) ·
 [GitHub](https://github.com/LidhinCS/flutter_offline_sync)
 
 ## Install
 
 ```yaml
 dependencies:
-  flutter_offline_sync_push: ^0.1.2
+  flutter_offline_sync_push: ^0.1.3
 ```
 
 Need pull + UI too? Use [`flutter_offline_sync_plus`](https://pub.dev/packages/flutter_offline_sync_plus) instead.
@@ -76,7 +77,8 @@ Future<void> main() async {
 | `FlutterSyncCoordinator` | Startup recovery + connectivity trigger in one call |
 
 This package re-exports `flutter_offline_sync_core`, so a single import covers both
-the engine and the Flutter glue.
+the engine and the Flutter glue — including opt-in `MergePolicy` /
+`resolveConflictWithPolicy` for reusable conflict resolution.
 
 ## Background isolate constraints
 

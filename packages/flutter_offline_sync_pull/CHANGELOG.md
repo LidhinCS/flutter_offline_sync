@@ -1,3 +1,9 @@
+## 0.1.3
+
+### Notes
+
+- Version alignment with the 0.1.3 suite release (no API changes)
+
 ## 0.1.2
 
 ### Fixes

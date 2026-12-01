@@ -47,15 +47,17 @@ Unresolved conflicts are never auto-cleared. That is intentional — silent retr
 
 ```dart
 final noteMergePolicy = MergePolicy(
+  id: 'note',       // optional diagnostics
+  version: '1',
   rules: {
     'title': MergeStrategy.localWins,
     'body': MergeStrategy.localWins,
     'pinned': MergeStrategy.remoteWins,
-    'tags': MergeStrategy.listUnion,
+    'tags': MergeStrategy.listThreeWay(),
     'updatedAt': MergeStrategy.latestTimestamp,
     'author.email': MergeStrategy.remoteWins,
   },
-  fallback: MergeStrategy.remoteWins, // top-level keys without a rule
+  fallback: MergeStrategy.threeWay(), // independent edits auto-merge when base is set
   base: MergeBase.remote,             // seed output before applying rules
 );
 ```
@@ -69,8 +71,13 @@ final result = await engine.resolveConflictWithPolicy(
   noteMergePolicy,
 );
 
-if (result case MergeUnresolved(:final unresolvedPaths)) {
-  // Keep the job conflicted; show UI for unresolvedPaths.
+switch (result) {
+  case MergeResolved(:final value, :final report):
+    // Applied; inspect report.strategiesApplied / report.changes if needed.
+  case MergeUnresolved(:final unresolvedPaths, :final report):
+    // Keep the job conflicted; show UI for unresolvedPaths.
+  case MergeFailed(:final message, :final error):
+    // Validation or strategy exception — job unchanged.
 }
 ```
 
@@ -99,6 +106,8 @@ By default, **local** is the step’s stored `input` and **remote** is `conflict
 | `latestTimestamp` | Compare the field values as timestamps; keep the later value |
 | `lastWriteWins()` | Compare a sibling timestamp field (default `updatedAt`) on the parent maps; keep this field from the newer side |
 | `preferLocalIfChanged()` | If `MergeContext.base` is set and local ≠ base at this path, keep local; else use `otherwise` (default remote) |
+| `threeWay()` | Auto-merge non-conflicting edits vs base; same-field conflicts use `onConflict` (default unresolved). No base → two-way `fallback` |
+| `deletionAware()` | Reads a `deleted` flag on parent maps; configurable delete-vs-modify policy |
 | `equalOrUnresolved` | Keep if equal; else unresolved |
 | `custom(...)` | Your callback |
 
@@ -108,10 +117,13 @@ Timestamps accept `DateTime`, ISO-8601 `String`, or `int` epoch (seconds or mill
 
 | Strategy | Behavior |
 | --- | --- |
-| `listUnion` / `listAppendUnique` | Deduped union of lists |
-| `listLocalWins` / `listRemoteWins` | Same as scalar local/remote wins |
+| `listUnion` / `listAppendUnique` | Deduped union (no deletion semantics) |
+| `setUnion` | Union + sort when elements are mutually `Comparable` |
+| `listThreeWay()` | Deletion-aware list merge when base exists; delete-vs-keep via `MergeDeletionPolicy` |
+| `keyedListMerge()` | Merge list-of-maps by `id` (configurable); item merge + deletion policy |
+| `listLocalWins` / `listRemoteWins` | Explicit whole-list replacement |
 
-Union is **not** always safe (ordered playlists, quantities). Prefer local/remote or a custom merge when order or duplicates matter.
+Do **not** use naive `listUnion` for ordered playlists or when removals must stick — use `listThreeWay` / `keyedListMerge` / local|remote wins instead.
 
 ### Maps / nested JSON
 
@@ -163,7 +175,24 @@ final cartPolicy = MergePolicy(
 
 `MergeFieldContext` exposes `path`, `local` / `remote` / `base` maps, and optional metadata from `MergeContext`. Return `FieldMergeOutcome.unresolved('reason')` when you cannot decide safely.
 
-## Fallback policies
+## Three-way merge & change detection
+
+The sync engine does **not** store base snapshots. If your app already keeps a last-synced copy, pass it as `MergeContext.base`:
+
+```dart
+policy.apply(MergeContext(
+  local: draftJson,
+  remote: conflictData,
+  base: lastSyncedJson, // optional
+));
+```
+
+- `MergeStrategy.threeWay()` merges independent field edits automatically
+- `MergeChangeSet.analyze(local, remote, base: ...)` classifies `localOnly` / `remoteOnly` / `both` / `unchanged`
+- Without base, three-way falls back to two-way (`fallback` / `onConflict`)
+- `useThreeWayWhenBaseAvailable: true` upgrades the policy fallback to three-way when base is present
+
+## Fallback & precedence
 
 ```dart
 MergePolicy(
@@ -174,20 +203,28 @@ MergePolicy(
 );
 ```
 
-Composition pattern:
+Deterministic precedence:
 
-1. Apply field-specific rules
-2. Unspecified top-level keys use `fallback` (unless disabled)
-3. Any strategy that returns unresolved → whole policy is `MergeUnresolved` (no silent partial apply to the engine)
+1. Exact path match in `rules`
+2. Else effective fallback for uncovered top-level keys (`applyFallbackToUnspecified`)
+3. A top-level key is covered if any rule is `key` or `key.*`
+4. Paths are applied in sorted order for stable results
+5. Strategy exception or invalid config → `MergeFailed` (never a silent destructive fallback)
 
-## Unresolved conflicts
+## Results, validation, observability
+
+`MergeResult` is sealed: `MergeResolved` | `MergeUnresolved` | `MergeFailed`.
+
+Each successful apply attaches a `MergeReport` with resolved/unresolved paths, strategy labels, optional `MergeChangeSet`, and optional `policyId` / `policyVersion`.
 
 ```dart
-sealed class MergeResult {
-  // MergeResolved(value)     → safe to resolveConflict
-  // MergeUnresolved(...)     → keep job conflicted
-}
+policy.validate(); // List<String> issues
+policy.apply(ctx); // returns MergeFailed on invalid config (or throws if throwOnInvalid)
 ```
+
+Optional `MergeObserver` / `CallbackMergeObserver` hooks: started, conflict detected, completed, resolved, unresolved, failed. Events expose paths/labels — not full payloads — so logging stays safe by default.
+
+## Unresolved conflicts
 
 `resolveConflictWithPolicy` only calls `resolveConflict` when the result is `MergeResolved`. Partial maps on `MergeUnresolved.partial` are for inspection/UI only.
 
@@ -232,7 +269,11 @@ final todoPolicy = MergePolicy(
 ```dart
 final cartPolicy = MergePolicy(
   rules: {
-    'lineIds': MergeStrategy.listUnion,
+    'items': MergeStrategy.keyedListMerge(
+      itemMerge: MergeStrategy.shallowMapMerge(
+        onConflict: MergeStrategy.localWins,
+      ),
+    ),
     'couponCode': MergeStrategy.preferNonNull,
     'total': MergeStrategy.remoteWins, // server is authoritative
   },
@@ -288,11 +329,12 @@ final settingsPolicy = MergePolicy(
 ## Limitations
 
 - Policies are map-based, not generic `MergePolicy<T>` — wrap models at the boundary
-- No automatic three-way merge: the engine does not store base snapshots for you
+- The engine does not persist base snapshots — your app must supply `MergeContext.base`
+- No built-in tombstone table: encode deletion in payloads (`deleted: true`) and use `deletionAware` / list three-way / keyed delete policies
 - `lastWriteWins` reads a **top-level** sibling timestamp on the entity maps
 - Deep merge does not detect cycles; avoid cyclic map graphs
-- Large collections use O(n²) deep-equality dedupe in `listUnion` — fine for typical tag lists, not huge arrays
-- Invalid nested paths that hit a non-map parent throw on write — validate paths in tests
+- Large collections use O(n²) deep-equality dedupe — fine for typical tag lists, not huge arrays
+- Custom strategies that mutate inputs are unsupported; built-ins deep-copy results
 
 ## Related
 

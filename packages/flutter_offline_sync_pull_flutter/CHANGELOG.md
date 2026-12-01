@@ -1,3 +1,9 @@
+## 0.1.3
+
+### Notes
+
+- Depend on `flutter_offline_sync_pull: ^0.1.3` (suite alignment; no API changes)
+
 ## 0.1.2
 
 ### Fixes

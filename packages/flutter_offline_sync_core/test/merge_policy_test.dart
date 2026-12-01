@@ -296,5 +296,295 @@ void main() {
       expect(result, isA<MergeResolved>());
       expect((result as MergeResolved).value, {'title': 'L'});
     });
+
+    test('three-way merges independent field changes', () {
+      final policy = MergePolicy(
+        rules: {
+          'title': MergeStrategy.threeWay(),
+          'completed': MergeStrategy.threeWay(),
+        },
+        applyFallbackToUnspecified: false,
+        base: MergeBase.empty,
+      );
+
+      final result = policy.apply(
+        const MergeContext(
+          local: {'title': 'Local title', 'completed': false},
+          remote: {'title': 'Base title', 'completed': true},
+          base: {'title': 'Base title', 'completed': false},
+        ),
+      );
+
+      expect(result, isA<MergeResolved>());
+      final resolved = result as MergeResolved;
+      expect(resolved.value['title'], 'Local title');
+      expect(resolved.value['completed'], isTrue);
+      expect(
+        resolved.report.resolvedPaths,
+        containsAll(['completed', 'title']),
+      );
+    });
+
+    test('three-way same-field conflict stays unresolved', () {
+      final policy = MergePolicy(
+        rules: {'title': MergeStrategy.threeWay()},
+        applyFallbackToUnspecified: false,
+        base: MergeBase.empty,
+      );
+
+      final result = policy.apply(
+        const MergeContext(
+          local: {'title': 'L'},
+          remote: {'title': 'R'},
+          base: {'title': 'B'},
+        ),
+      );
+
+      expect(result, isA<MergeUnresolved>());
+    });
+
+    test('useThreeWayWhenBaseAvailable on fallback', () {
+      final policy = MergePolicy(
+        rules: const {},
+        useThreeWayWhenBaseAvailable: true,
+        fallback: MergeStrategy.equalOrUnresolved,
+        base: MergeBase.empty,
+      );
+
+      final result = policy.apply(
+        const MergeContext(
+          local: {'a': 1, 'b': 0},
+          remote: {'a': 0, 'b': 2},
+          base: {'a': 0, 'b': 0},
+        ),
+      );
+
+      expect(result, isA<MergeResolved>());
+      expect((result as MergeResolved).value, {'a': 1, 'b': 2});
+    });
+
+    test('report includes strategies and policy metadata', () {
+      final policy = MergePolicy(
+        id: 'notes',
+        version: '1',
+        rules: {'title': MergeStrategy.localWins},
+        applyFallbackToUnspecified: false,
+        base: MergeBase.empty,
+      );
+
+      final result = policy.apply(
+        const MergeContext(local: {'title': 'L'}, remote: {'title': 'R'}),
+      );
+
+      expect(result, isA<MergeResolved>());
+      final report = result.report!;
+      expect(report.policyId, 'notes');
+      expect(report.policyVersion, '1');
+      expect(report.strategiesApplied['title'], 'localWins');
+    });
+
+    test('invalid configuration fails without applying', () {
+      final policy = MergePolicy(
+        rules: {'': MergeStrategy.localWins},
+        applyFallbackToUnspecified: false,
+      );
+
+      final result = policy.apply(
+        const MergeContext(local: {'a': 1}, remote: {'a': 2}),
+      );
+
+      expect(result, isA<MergeFailed>());
+    });
+
+    test('custom strategy exception becomes MergeFailed', () {
+      final policy = MergePolicy(
+        rules: {
+          'title': MergeStrategy.custom((local, remote, context) {
+            throw StateError('boom');
+          }),
+        },
+        applyFallbackToUnspecified: false,
+        base: MergeBase.empty,
+      );
+
+      final result = policy.apply(
+        const MergeContext(local: {'title': 'L'}, remote: {'title': 'R'}),
+      );
+
+      expect(result, isA<MergeFailed>());
+      expect((result as MergeFailed).error, isA<StateError>());
+    });
+
+    test('does not mutate input maps and is deterministic', () {
+      final local = {
+        'tags': ['a'],
+        'nested': {'x': 1},
+      };
+      final remote = {
+        'tags': ['b'],
+        'nested': {'x': 2},
+      };
+      final localCopy = {
+        'tags': ['a'],
+        'nested': {'x': 1},
+      };
+      final remoteCopy = {
+        'tags': ['b'],
+        'nested': {'x': 2},
+      };
+
+      final policy = MergePolicy(
+        rules: {
+          'tags': MergeStrategy.listUnion,
+          'nested': MergeStrategy.shallowMapMerge(),
+        },
+        applyFallbackToUnspecified: false,
+        base: MergeBase.empty,
+      );
+
+      final first = policy.apply(MergeContext(local: local, remote: remote));
+      final second = policy.apply(MergeContext(local: local, remote: remote));
+
+      expect(local, localCopy);
+      expect(remote, remoteCopy);
+      expect(first, isA<MergeResolved>());
+      expect(second, isA<MergeResolved>());
+      expect((first as MergeResolved).value, (second as MergeResolved).value);
+
+      ((first.value['tags'] as List).clear());
+      expect(local['tags'], ['a']);
+    });
+
+    test('observer receives lifecycle events', () {
+      final events = <String>[];
+      final policy = MergePolicy(
+        rules: {'title': MergeStrategy.localWins},
+        applyFallbackToUnspecified: false,
+        base: MergeBase.empty,
+        observer: CallbackMergeObserver(
+          started: (_, {policyId}) => events.add('started'),
+          completed: (_) => events.add('completed'),
+          resolved: (_) => events.add('resolved'),
+        ),
+      );
+
+      policy.apply(
+        const MergeContext(local: {'title': 'L'}, remote: {'title': 'R'}),
+      );
+
+      expect(events, ['started', 'resolved', 'completed']);
+    });
+  });
+
+  group('MergeChangeSet', () {
+    test('classifies three-way field changes', () {
+      final changes = MergeChangeSet.analyze(
+        {'title': 'L', 'done': false},
+        {'title': 'B', 'done': true},
+        base: {'title': 'B', 'done': false},
+      );
+
+      expect(changes.localOnly, ['title']);
+      expect(changes.remoteOnly, ['done']);
+      expect(changes.both, isEmpty);
+    });
+  });
+
+  group('Collection strategies', () {
+    test('listThreeWay drops deleted items', () {
+      final ctx = MergeFieldContext(
+        path: 'tags',
+        parent: const MergeContext(
+          local: {
+            'tags': ['a'],
+          },
+          remote: {
+            'tags': ['a', 'b'],
+          },
+          base: {
+            'tags': ['a', 'b'],
+          },
+        ),
+      );
+
+      final outcome = MergeStrategy.listThreeWay().merge(
+        ['a'],
+        ['a', 'b'],
+        ctx,
+      );
+      expect(outcome, isA<FieldMergeValue>());
+      expect((outcome as FieldMergeValue).value, ['a']);
+    });
+
+    test('keyedListMerge merges by id and honors local delete', () {
+      final ctx = MergeFieldContext(
+        path: 'items',
+        parent: const MergeContext(
+          local: {
+            'items': [
+              {'id': 1, 'qty': 2},
+            ],
+          },
+          remote: {
+            'items': [
+              {'id': 1, 'qty': 9},
+              {'id': 2, 'qty': 1},
+            ],
+          },
+          base: {
+            'items': [
+              {'id': 1, 'qty': 1},
+              {'id': 2, 'qty': 1},
+            ],
+          },
+        ),
+      );
+
+      final outcome =
+          MergeStrategy.keyedListMerge(
+            itemMerge: MergeStrategy.shallowMapMerge(
+              onConflict: MergeStrategy.localWins,
+            ),
+          ).merge(
+            [
+              {'id': 1, 'qty': 2},
+            ],
+            [
+              {'id': 1, 'qty': 9},
+              {'id': 2, 'qty': 1},
+            ],
+            ctx,
+          );
+
+      expect(outcome, isA<FieldMergeValue>());
+      final list = (outcome as FieldMergeValue).value as List;
+      expect(list, [
+        {'id': 1, 'qty': 2},
+      ]);
+    });
+
+    test('setUnion dedupes and sorts comparable values', () {
+      const ctx = MergeFieldContext(
+        path: 'ids',
+        parent: MergeContext(local: {}, remote: {}),
+      );
+      final outcome = MergeStrategy.setUnion.merge([3, 1], [1, 2], ctx);
+      expect((outcome as FieldMergeValue).value, [1, 2, 3]);
+    });
+
+    test('deletionAware unresolved on local delete vs remote keep', () {
+      final ctx = MergeFieldContext(
+        path: 'title',
+        parent: const MergeContext(
+          local: {'title': 'gone', 'deleted': true},
+          remote: {'title': 'still here', 'deleted': false},
+        ),
+      );
+
+      expect(
+        MergeStrategy.deletionAware().merge('gone', 'still here', ctx),
+        isA<FieldMergeUnresolved>(),
+      );
+    });
   });
 }

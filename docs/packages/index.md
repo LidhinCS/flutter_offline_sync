@@ -15,16 +15,16 @@ Typical app dependencies:
 
 ```yaml
 dependencies:
-  flutter_offline_sync_plus: ^0.1.2
+  flutter_offline_sync_plus: ^0.1.3
 ```
 
 Or modular:
 
 ```yaml
 dependencies:
-  flutter_offline_sync_push: ^0.1.2
-  flutter_offline_sync_pull_flutter: ^0.1.2
-  flutter_offline_sync_ui: ^0.1.2 # optional
+  flutter_offline_sync_push: ^0.1.3
+  flutter_offline_sync_pull_flutter: ^0.1.3
+  flutter_offline_sync_ui: ^0.1.3 # optional
 ```
 
 See [Installation](/guide/installation) for Git alternatives and package choice.

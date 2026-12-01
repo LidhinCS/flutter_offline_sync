@@ -12,16 +12,16 @@ Full stack with one dependency:
 
 ```yaml
 dependencies:
-  flutter_offline_sync_plus: ^0.1.2
+  flutter_offline_sync_plus: ^0.1.3
 ```
 
 Or pick modular packages:
 
 ```yaml
 dependencies:
-  flutter_offline_sync_push: ^0.1.2
-  flutter_offline_sync_pull_flutter: ^0.1.2
-  flutter_offline_sync_ui: ^0.1.2 # optional
+  flutter_offline_sync_push: ^0.1.3
+  flutter_offline_sync_pull_flutter: ^0.1.3
+  flutter_offline_sync_ui: ^0.1.3 # optional
 ```
 
 `flutter_offline_sync_plus`, `_push`, and `_pull_flutter` **re-export** their core packages — you usually do not need separate `flutter_offline_sync_core` / `flutter_offline_sync_pull` entries unless you use core-only (tests, CLI).
@@ -46,7 +46,7 @@ dependencies:
   flutter_offline_sync_plus:
     git:
       url: https://github.com/LidhinCS/flutter_offline_sync.git
-      ref: v0.1.2
+      ref: v0.1.3
       path: packages/flutter_offline_sync_plus
 ```
 
@@ -57,19 +57,19 @@ dependencies:
   flutter_offline_sync_push:
     git:
       url: https://github.com/LidhinCS/flutter_offline_sync.git
-      ref: v0.1.2
+      ref: v0.1.3
       path: packages/flutter_offline_sync_push
 
   flutter_offline_sync_pull_flutter:
     git:
       url: https://github.com/LidhinCS/flutter_offline_sync.git
-      ref: v0.1.2
+      ref: v0.1.3
       path: packages/flutter_offline_sync_pull_flutter
 
   flutter_offline_sync_ui:
     git:
       url: https://github.com/LidhinCS/flutter_offline_sync.git
-      ref: v0.1.2
+      ref: v0.1.3
       path: packages/flutter_offline_sync_ui
 ```
 

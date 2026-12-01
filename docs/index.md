@@ -18,7 +18,7 @@ hero:
 
 features:
   - title: Push queue
-    details: Model offline writes as Jobs and Steps — upload then create, cross-step dependencies, partial retry, and conflict handling.
+    details: Model offline writes as Jobs and Steps — upload then create, cross-step dependencies, partial retry, conflict pause, and reusable merge policies.
   - title: Pull coordinator
     details: Paginated list sync and entity-batch detail pulls with Drift-backed checkpoints. Your handlers upsert into AppDatabase.
   - title: Flutter adapters

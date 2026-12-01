@@ -13,7 +13,7 @@ background pull and connectivity-triggered foreground pull.
 
 ```yaml
 dependencies:
-  flutter_offline_sync_pull_flutter: ^0.1.2
+  flutter_offline_sync_pull_flutter: ^0.1.3
 ```
 
 Need push + UI too? Use [`flutter_offline_sync_plus`](https://pub.dev/packages/flutter_offline_sync_plus) instead.

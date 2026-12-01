@@ -6,7 +6,11 @@
   (`MergePolicy`, `MergeStrategy`, `MergeContext`, `MergeResult`)
 - Built-in strategies: local/remote wins, prefer non-null/non-empty,
   latest timestamp, last-write-wins (sibling `updatedAt`), prefer-local-if-changed,
-  list union / append-unique, shallow/deep map merge, equal-or-unresolved, custom
+  three-way auto-merge, deletion-aware fields, list union / set union /
+  list three-way / keyed list merge, shallow/deep map merge, custom
+- `MergeChangeSet` change detection; `MergeReport` metadata on results;
+  optional policy `id` / `version`; `MergeObserver` lifecycle hooks;
+  `validate()` / `MergeFailed` for safe failure handling
 - Nested dot-path rules (e.g. `profile.email`) via `FieldPath`
 - Opt-in engine helpers: `previewConflictMerge`, `resolveConflictWithPolicy`
   (existing `resolveConflict` unchanged)

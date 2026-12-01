@@ -6,6 +6,7 @@
   Host apps under `MaterialApp`/`Scaffold` provide Flutter's `Material`;
   `material_ui.Chip` looked up a different `Material` type and threw
   "No Material widget found" at runtime.
+- Depend on `flutter_offline_sync_core: ^0.1.3`
 
 ## 0.1.2
 

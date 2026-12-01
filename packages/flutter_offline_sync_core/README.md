@@ -113,16 +113,18 @@ await engine.resolveConflict(jobId, 'createPost', resolvedFields);
 
 For repeated conflict shapes, define a reusable `MergePolicy` over maps
 (step `input` vs `conflictData`) and apply it with
-`resolveConflictWithPolicy`. Built-ins cover local/remote wins, timestamps,
-list union, nested paths, and custom callbacks. Unresolved fields keep the
+`resolveConflictWithPolicy`. Built-ins cover local/remote wins, three-way
+merge (when you pass a base snapshot), timestamps, keyed/list merges,
+nested paths, and custom callbacks. Unresolved or failed merges keep the
 job conflicted — nothing is applied silently.
 
 ```dart
 final policy = MergePolicy(
+  id: 'todo',
   rules: {
-    'title': MergeStrategy.localWins,
+    'title': MergeStrategy.threeWay(),
     'completed': MergeStrategy.remoteWins,
-    'tags': MergeStrategy.listUnion,
+    'tags': MergeStrategy.listThreeWay(),
     'updatedAt': MergeStrategy.latestTimestamp,
   },
 );
