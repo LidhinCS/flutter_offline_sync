@@ -164,6 +164,8 @@ await engine.resolveConflict(jobId, 'createPost', {
 });
 ```
 
+For reusable field-level rules (local/remote wins, list union, timestamps, nested paths), see [Merge policies & conflict resolution](/guide/merge-policies). Policies are opt-in via `previewConflictMerge` / `resolveConflictWithPolicy`.
+
 ## Optimistic UI
 
 1. Upsert a local row in **AppDatabase** (pending)

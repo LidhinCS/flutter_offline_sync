@@ -17,6 +17,32 @@ class FieldPath {
     return current;
   }
 
+  /// Like [read], but returns `null` when a segment is missing or not a map
+  /// instead of throwing. Distinguishes "missing" from an explicit `null`
+  /// leaf only when the full path exists — use [contains] for that.
+  static dynamic tryRead(Map<String, dynamic> map, String path) {
+    final parts = path.split('.');
+    dynamic current = map;
+    for (final part in parts) {
+      if (current is! Map) return null;
+      if (!current.containsKey(part)) return null;
+      current = current[part];
+    }
+    return current;
+  }
+
+  /// Whether [path] exists in [map] (even if the leaf value is `null`).
+  static bool contains(Map<String, dynamic> map, String path) {
+    final parts = path.split('.');
+    dynamic current = map;
+    for (final part in parts) {
+      if (current is! Map) return false;
+      if (!current.containsKey(part)) return false;
+      current = current[part];
+    }
+    return true;
+  }
+
   static void write(Map<String, dynamic> map, String path, dynamic value) {
     final parts = path.split('.');
     if (parts.length == 1) {

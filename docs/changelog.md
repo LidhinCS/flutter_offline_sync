@@ -1,6 +1,20 @@
 # Changelog
 
-Aggregated release notes for **0.1.2**. Per-package details live in each package’s `CHANGELOG.md` on [pub.dev](https://pub.dev).
+Aggregated release notes. Per-package details live in each package’s `CHANGELOG.md` on [pub.dev](https://pub.dev).
+
+## 0.1.3 — 2026-12-01
+
+Merge policies for push conflicts (`flutter_offline_sync_core`).
+
+| Package | Version | Notes |
+| --- | --- | --- |
+| `flutter_offline_sync_core` | 0.1.3 | MergePolicy / MergeStrategy + engine helpers |
+
+### Highlights
+
+- Reusable field-level merge policies (nested paths, fallbacks, custom strategies)
+- Opt-in `previewConflictMerge` / `resolveConflictWithPolicy` — no breaking changes
+- Guide: [Merge policies & conflict resolution](/guide/merge-policies)
 
 ## 0.1.2 — 2026-11-29
 

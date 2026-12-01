@@ -10,7 +10,6 @@ dependencies:
   flutter:
     sdk: flutter
   cupertino_icons: ^1.0.8
-  material_ui: ^1.11.1
   flutter_offline_sync_ui:
     path: ../
 

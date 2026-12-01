@@ -1,3 +1,16 @@
+## 0.1.3
+
+### Features
+
+- **Merge policies**: reusable, map-based field-level conflict merging
+  (`MergePolicy`, `MergeStrategy`, `MergeContext`, `MergeResult`)
+- Built-in strategies: local/remote wins, prefer non-null/non-empty,
+  latest timestamp, last-write-wins (sibling `updatedAt`), prefer-local-if-changed,
+  list union / append-unique, shallow/deep map merge, equal-or-unresolved, custom
+- Nested dot-path rules (e.g. `profile.email`) via `FieldPath`
+- Opt-in engine helpers: `previewConflictMerge`, `resolveConflictWithPolicy`
+  (existing `resolveConflict` unchanged)
+
 ## 0.1.2
 
 ### Fixes

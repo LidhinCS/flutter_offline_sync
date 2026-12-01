@@ -6,6 +6,7 @@ Pointers to deeper behavior already documented in the guides. Prefer [Quick Star
 
 - Partial retry and `isOutputStillValid` — [Push](/guide/push)
 - Conflict resolution — [Push](/guide/push)
+- Merge policies (field-level / nested / custom) — [Merge policies](/guide/merge-policies)
 - Cross-job dependencies — package README in `flutter_offline_sync_core`
 - Bounded pull runs (`maxPagesPerRun`) — [Pull](/guide/pull)
 - WAL and multi-isolate DB access — [Foreground & background](/guide/foreground-background)

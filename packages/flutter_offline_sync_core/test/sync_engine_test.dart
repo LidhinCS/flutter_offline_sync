@@ -4,6 +4,23 @@ import 'package:drift/native.dart';
 import 'package:flutter_offline_sync_core/flutter_offline_sync_core.dart';
 import 'package:test/test.dart';
 
+class _ConflictMapHandler extends SyncTaskHandler {
+  _ConflictMapHandler({required this.conflict, required this.success});
+
+  final Map<String, dynamic> conflict;
+  final Map<String, dynamic> success;
+  bool _conflicted = false;
+
+  @override
+  Future<SyncStepResult> execute(SyncContext ctx) async {
+    if (!_conflicted) {
+      _conflicted = true;
+      return SyncStepResult.conflict(conflict);
+    }
+    return SyncStepResult.success(success);
+  }
+}
+
 /// Handler double: succeeds N times after `failUntilAttempt` failures, so
 /// tests can exercise retry without a real network.
 class FakeHandler extends SyncTaskHandler {
@@ -246,6 +263,61 @@ void main() {
     )..where((j) => j.id.equals(jobId))).getSingle();
     expect(job.status, JobStatus.success);
     expect(notify.calls, 1);
+  });
+
+  test('resolveConflictWithPolicy merges and resumes the DAG', () async {
+    final create = _ConflictMapHandler(
+      conflict: {'title': 'Remote', 'postId': 99},
+      success: {'title': 'Remote', 'postId': 99},
+    );
+    final notify = FakeHandler(outputBuilder: (_) => {'notified': true});
+
+    final registry = SyncHandlerRegistry()
+      ..register('createPost', create)
+      ..register('notify', notify);
+
+    final jobId = await JobBuilder(db, feature: 'posts', screen: 's')
+        .addStep(
+          'createPost',
+          taskType: 'createPost',
+          input: {'title': 'Local', 'postId': null},
+        )
+        .addStep(
+          'notify',
+          taskType: 'notify',
+          input: {},
+          dependsOn: ['createPost'],
+        )
+        .enqueue();
+
+    final engine = SyncEngine(db: db, registry: registry);
+    await engine.runJob(jobId);
+
+    final result = await engine.resolveConflictWithPolicy(
+      jobId,
+      'createPost',
+      MergePolicy(
+        rules: {
+          'title': MergeStrategy.localWins,
+          'postId': MergeStrategy.remoteWins,
+        },
+        base: MergeBase.empty,
+        applyFallbackToUnspecified: false,
+      ),
+    );
+
+    expect(result, isA<MergeResolved>());
+    final job = await (db.select(
+      db.syncJobs,
+    )..where((j) => j.id.equals(jobId))).getSingle();
+    expect(job.status, JobStatus.success);
+    expect(notify.calls, 1);
+
+    final steps = await db.stepsForJob(jobId);
+    final createStep = steps.firstWhere((s) => s.stepKey == 'createPost');
+    expect(createStep.conflictData, isNull);
+    expect(createStep.output, contains('"postId":99'));
+    expect(createStep.output, contains('"title":"Local"'));
   });
 
   test(
