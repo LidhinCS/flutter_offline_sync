@@ -7,6 +7,9 @@ import 'package:flutter_offline_sync_core/flutter_offline_sync_core.dart'
     show StepStatus;
 
 import '../db/database.dart';
+import '../merge/merge_context.dart';
+import '../merge/merge_policy.dart';
+import '../merge/merge_result.dart';
 import '../models/handler.dart';
 import 'cross_job_resolver.dart';
 import 'retry_policy.dart';
@@ -326,6 +329,72 @@ class SyncEngine {
     await _db.markStepSuccess(step.id, resolution);
     await _db.markJobStatus(jobId, JobStatus.pending);
     await runJob(jobId);
+  }
+
+  /// Preview applying [policy] to a conflicted step without mutating the DB.
+  ///
+  /// [local] defaults to the step's stored `input`. [remote] is always the
+  /// decoded `conflictData`. Returns [MergeResult.unresolved] if the step is
+  /// not conflicted or has no conflict payload.
+  Future<MergeResult> previewConflictMerge(
+    int jobId,
+    String stepKey,
+    MergePolicy policy, {
+    Map<String, dynamic>? local,
+  }) async {
+    final ctx = await _mergeContextFor(jobId, stepKey, local: local);
+    if (ctx == null) {
+      return const MergeResult.unresolved(
+        unresolvedPaths: ['*'],
+        message: 'Step is not conflicted or has no conflictData',
+      );
+    }
+    return policy.apply(ctx);
+  }
+
+  /// Apply [policy] to a conflicted step and, if resolved, call
+  /// [resolveConflict] with the merged map. Returns the [MergeResult].
+  ///
+  /// Opt-in helper — conflicted jobs still pause by default until you call
+  /// this or [resolveConflict] yourself.
+  Future<MergeResult> resolveConflictWithPolicy(
+    int jobId,
+    String stepKey,
+    MergePolicy policy, {
+    Map<String, dynamic>? local,
+  }) async {
+    final result = await previewConflictMerge(
+      jobId,
+      stepKey,
+      policy,
+      local: local,
+    );
+    if (result case MergeResolved(:final value)) {
+      await resolveConflict(jobId, stepKey, value);
+    }
+    return result;
+  }
+
+  Future<MergeContext?> _mergeContextFor(
+    int jobId,
+    String stepKey, {
+    Map<String, dynamic>? local,
+  }) async {
+    final steps = await _db.stepsForJob(jobId);
+    final step = steps.firstWhere((s) => s.stepKey == stepKey);
+    if (step.status != StepStatus.conflict || step.conflictData == null) {
+      return null;
+    }
+    final jobs = await _db.jobById(jobId);
+    final remote = jsonDecode(step.conflictData!) as Map<String, dynamic>;
+    final input = local ?? (jsonDecode(step.input) as Map<String, dynamic>);
+    return MergeContext(
+      local: input,
+      remote: remote,
+      stepKey: step.stepKey,
+      taskType: step.taskType,
+      idempotencyKey: jobs?.idempotencyKey,
+    );
   }
 
   /// Cancels every pending job for a screen -- e.g. the user discarded a

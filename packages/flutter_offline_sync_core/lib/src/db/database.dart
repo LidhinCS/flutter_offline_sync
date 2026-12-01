@@ -264,6 +264,7 @@ class SyncDatabase extends _$SyncDatabase {
         output: Value(jsonEncode(output)),
         completedAt: Value(DateTime.now()),
         lastError: const Value(null),
+        conflictData: const Value(null),
       ),
     );
   }

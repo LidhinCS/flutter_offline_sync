@@ -9,13 +9,14 @@ calls), where steps can depend on each other's output -- e.g. upload an
 image, then create a record using the returned URL.
 
 **Docs:** [Push guide](https://lidhincs.github.io/flutter_offline_sync/guide/push) ·
+[Merge policies](https://lidhincs.github.io/flutter_offline_sync/guide/merge-policies) ·
 [GitHub](https://github.com/LidhinCS/flutter_offline_sync)
 
 ## Install
 
 ```yaml
 dependencies:
-  flutter_offline_sync_core: ^0.1.2
+  flutter_offline_sync_core: ^0.1.3
 ```
 
 Most Flutter apps should depend on [`flutter_offline_sync_push`](https://pub.dev/packages/flutter_offline_sync_push) instead (re-exports this package).
@@ -107,6 +108,33 @@ event. Resolve explicitly:
 ```dart
 await engine.resolveConflict(jobId, 'createPost', resolvedFields);
 ```
+
+### Optional merge policies
+
+For repeated conflict shapes, define a reusable `MergePolicy` over maps
+(step `input` vs `conflictData`) and apply it with
+`resolveConflictWithPolicy`. Built-ins cover local/remote wins, timestamps,
+list union, nested paths, and custom callbacks. Unresolved fields keep the
+job conflicted — nothing is applied silently.
+
+```dart
+final policy = MergePolicy(
+  rules: {
+    'title': MergeStrategy.localWins,
+    'completed': MergeStrategy.remoteWins,
+    'tags': MergeStrategy.listUnion,
+    'updatedAt': MergeStrategy.latestTimestamp,
+  },
+);
+
+final result = await engine.resolveConflictWithPolicy(
+  jobId,
+  'createPost',
+  policy,
+);
+```
+
+Full guide: [Merge policies & conflict resolution](https://lidhincs.github.io/flutter_offline_sync/guide/merge-policies).
 
 ## Background sync in an isolate
 

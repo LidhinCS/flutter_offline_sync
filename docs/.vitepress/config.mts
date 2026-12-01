@@ -72,6 +72,10 @@ export default withMermaid(
             text: 'Push & Pull',
             items: [
               { text: 'Push (write queue)', link: '/guide/push' },
+              {
+                text: 'Merge policies & conflicts',
+                link: '/guide/merge-policies',
+              },
               { text: 'Pull (read coordinator)', link: '/guide/pull' },
               {
                 text: 'Foreground & background',

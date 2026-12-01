@@ -80,7 +80,7 @@ Handlers you write bridge the two worlds: the package calls your handler → you
 | Capability | Package |
 | --- | --- |
 | Push + pull + UI in one dependency | `flutter_offline_sync_plus` |
-| Job/step write queue, `SyncEngine`, partial retry, conflicts | `flutter_offline_sync_core` |
+| Job/step write queue, `SyncEngine`, partial retry, conflicts, merge policies | `flutter_offline_sync_core` |
 | Connectivity + Workmanager for push (re-exports core) | `flutter_offline_sync_push` |
 | Paginated / batch pull, checkpoints, `PullCoordinator` | `flutter_offline_sync_pull` |
 | Connectivity + Workmanager for pull (re-exports pull) | `flutter_offline_sync_pull_flutter` |
