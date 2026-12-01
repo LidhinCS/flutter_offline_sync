@@ -1,3 +1,10 @@
+## 0.1.3
+
+### Features
+
+- Depend on `flutter_offline_sync_core: ^0.1.3` (re-exports merge policies /
+  conflict helpers from core)
+
 ## 0.1.2
 
 ### Fixes

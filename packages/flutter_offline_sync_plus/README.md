@@ -9,13 +9,14 @@
 Convenience meta package for the **flutter_offline_sync** suite: push, pull Flutter adapters, and UI widgets in one dependency.
 
 **Docs:** [Installation](https://lidhincs.github.io/flutter_offline_sync/guide/installation) ·
-[Choosing packages](https://lidhincs.github.io/flutter_offline_sync/guide/choosing-packages)
+[Choosing packages](https://lidhincs.github.io/flutter_offline_sync/guide/choosing-packages) ·
+[Merge policies](https://lidhincs.github.io/flutter_offline_sync/guide/merge-policies)
 
 ## Install
 
 ```yaml
 dependencies:
-  flutter_offline_sync_plus: ^0.1.2
+  flutter_offline_sync_plus: ^0.1.3
 ```
 
 ```dart

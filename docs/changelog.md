@@ -4,17 +4,28 @@ Aggregated release notes. Per-package details live in each package’s `CHANGELO
 
 ## 0.1.3 — 2026-12-01
 
-Merge policies for push conflicts (`flutter_offline_sync_core`).
+Merge policies for push conflicts, plus suite version alignment.
 
-| Package | Version | Notes |
+| Package | Version | pub.dev |
 | --- | --- | --- |
-| `flutter_offline_sync_core` | 0.1.3 | MergePolicy / MergeStrategy + engine helpers |
+| `flutter_offline_sync_plus` | 0.1.3 | [flutter_offline_sync_plus](https://pub.dev/packages/flutter_offline_sync_plus) |
+| `flutter_offline_sync_core` | 0.1.3 | [flutter_offline_sync_core](https://pub.dev/packages/flutter_offline_sync_core) |
+| `flutter_offline_sync_push` | 0.1.3 | [flutter_offline_sync_push](https://pub.dev/packages/flutter_offline_sync_push) |
+| `flutter_offline_sync_pull` | 0.1.3 | [flutter_offline_sync_pull](https://pub.dev/packages/flutter_offline_sync_pull) |
+| `flutter_offline_sync_pull_flutter` | 0.1.3 | [flutter_offline_sync_pull_flutter](https://pub.dev/packages/flutter_offline_sync_pull_flutter) |
+| `flutter_offline_sync_ui` | 0.1.3 | [flutter_offline_sync_ui](https://pub.dev/packages/flutter_offline_sync_ui) |
 
 ### Highlights
 
-- Reusable field-level merge policies (nested paths, fallbacks, custom strategies)
-- Opt-in `previewConflictMerge` / `resolveConflictWithPolicy` — no breaking changes
+- **Merge policies** in `flutter_offline_sync_core`: field-level / nested rules,
+  three-way merge (optional base snapshot), keyed & deletion-aware collections,
+  `MergeReport`, validation, optional observers
+- Opt-in `previewConflictMerge` / `resolveConflictWithPolicy` — existing
+  `resolveConflict` unchanged
 - Guide: [Merge policies & conflict resolution](/guide/merge-policies)
+- `flutter_offline_sync_ui`: restore `package:flutter/material.dart` (fix
+  Material type mismatch with `material_ui`)
+- Push / plus / pull packages aligned to `^0.1.3`
 
 ## 0.1.2 — 2026-11-29
 
@@ -56,7 +67,7 @@ Adds the convenience meta package and keeps the suite aligned.
 
 ## 0.1.0 — 2026-11-27
 
-First public release of the flutter_offline_sync suite.
+Initial public release.
 
 | Package | Version | pub.dev |
 | --- | --- | --- |
@@ -65,10 +76,3 @@ First public release of the flutter_offline_sync suite.
 | `flutter_offline_sync_pull` | 0.1.0 | [flutter_offline_sync_pull](https://pub.dev/packages/flutter_offline_sync_pull) |
 | `flutter_offline_sync_pull_flutter` | 0.1.0 | [flutter_offline_sync_pull_flutter](https://pub.dev/packages/flutter_offline_sync_pull_flutter) |
 | `flutter_offline_sync_ui` | 0.1.0 | [flutter_offline_sync_ui](https://pub.dev/packages/flutter_offline_sync_ui) |
-
-### Highlights
-
-- **Push**: Job/Step DAG write queue, partial retry, conflicts, auto-retry of retryable failures, `isSyncingStream`
-- **Pull**: Paginated + entity-batch steps, checkpoints, `maxPagesPerRun`, `isPullingStream`
-- **Flutter adapters**: Workmanager + connectivity coordinators for push and pull
-- **UI**: Badges, banners, list tiles, `SyncActivityIndicator`, history helpers + `pruneCompletedJobs`

@@ -71,7 +71,8 @@ Steps left `running` are recovered by `recoverInterruptedWork()` (also invoked f
 1. Confirm the `taskType` is registered in **this** isolate’s registry  
 2. Inspect SyncDatabase job/step status and error fields  
 3. Log inside `execute` / `fetch`  
-4. Distinguish retryable failure vs conflict vs missing dependency output  
+4. Distinguish retryable failure vs conflict vs missing dependency output
+5. For repeated conflict shapes, prefer a reusable [merge policy](/guide/merge-policies) over ad-hoc UI-only merges
 
 ## Still stuck?
 

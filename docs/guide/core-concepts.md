@@ -93,7 +93,7 @@ SyncHandlerRegistry()
 
 ## Engine (`SyncEngine`)
 
-**In simple terms:** Drains the outbox: runs pending jobs, respects step dependencies, stores results, supports retry and conflict resolution.
+**In simple terms:** Drains the outbox: runs pending jobs, respects step dependencies, stores results, supports retry and conflict resolution (including opt-in [merge policies](/guide/merge-policies)).
 
 **Why it exists:** Central place for execution policy without putting that logic in every screen.
 

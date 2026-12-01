@@ -39,7 +39,7 @@ Most offline-first apps need **both** directions. Prefer the meta package:
 
 ```yaml
 dependencies:
-  flutter_offline_sync_plus: ^0.1.2
+  flutter_offline_sync_plus: ^0.1.3
 ```
 
 That re-exports push, pull Flutter, and UI. On reconnect:

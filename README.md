@@ -4,7 +4,7 @@
   <img src="docs/public/hero.png" alt="Flutter offline sync — phone, local database, and offline indicator" width="420" />
 </p>
 
-Offline-first sync for Flutter/Dart. Start with **`flutter_offline_sync_plus`** (push + pull + UI), or pick modular packages for push-only / pull-only apps.
+Offline-first sync for Flutter/Dart. Start with **`flutter_offline_sync_plus`** (push + pull + UI), or pick modular packages for push-only / pull-only apps. Includes opt-in [merge policies](https://lidhincs.github.io/flutter_offline_sync/guide/merge-policies) for push conflicts.
 
 📖 **[Documentation](https://lidhincs.github.io/flutter_offline_sync/)** · [GitHub](https://github.com/LidhinCS/flutter_offline_sync) · [Changelog](https://lidhincs.github.io/flutter_offline_sync/changelog)
 
@@ -25,16 +25,16 @@ Full stack (recommended for most apps):
 
 ```yaml
 dependencies:
-  flutter_offline_sync_plus: ^0.1.2
+  flutter_offline_sync_plus: ^0.1.3
 ```
 
 Or pick modular packages:
 
 ```yaml
 dependencies:
-  flutter_offline_sync_push: ^0.1.2
-  flutter_offline_sync_pull_flutter: ^0.1.2
-  flutter_offline_sync_ui: ^0.1.2 # optional
+  flutter_offline_sync_push: ^0.1.3
+  flutter_offline_sync_pull_flutter: ^0.1.3
+  flutter_offline_sync_ui: ^0.1.3 # optional
 ```
 
 `flutter_offline_sync_plus` / `_push` / `_pull_flutter` re-export their core packages.

@@ -17,7 +17,7 @@ For push + pull + UI in one dependency, use [`flutter_offline_sync_plus`](/packa
 
 ```yaml
 dependencies:
-  flutter_offline_sync_push: ^0.1.2
+  flutter_offline_sync_push: ^0.1.3
 ```
 
 Then:
@@ -158,6 +158,7 @@ Inspect jobs with `syncDb.watchJobsForScreen('create_task_screen')` or the [UI w
 ## Next steps
 
 - [Choosing Push or Pull](/guide/choosing-packages) — do you also need pull?
-- [Push guide](/guide/push) — multi-step jobs, conflicts, partial retry  
+- [Push guide](/guide/push) — multi-step jobs, conflicts, partial retry
+- [Merge policies](/guide/merge-policies) — reusable field-level conflict resolution
 - [Pull guide](/guide/pull) — server → App DB  
 - [Core concepts](/guide/core-concepts) — vocabulary reference  

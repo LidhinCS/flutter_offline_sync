@@ -164,7 +164,7 @@ await engine.resolveConflict(jobId, 'createPost', {
 });
 ```
 
-For reusable field-level rules (local/remote wins, list union, timestamps, nested paths), see [Merge policies & conflict resolution](/guide/merge-policies). Policies are opt-in via `previewConflictMerge` / `resolveConflictWithPolicy`.
+For reusable field-level rules (local/remote wins, three-way merge, keyed lists, timestamps, nested paths), see [Merge policies & conflict resolution](/guide/merge-policies). Policies are opt-in via `previewConflictMerge` / `resolveConflictWithPolicy` (available from `flutter_offline_sync_core`, re-exported by `_push` / `_plus`).
 
 ## Optimistic UI
 

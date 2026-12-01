@@ -43,7 +43,7 @@ Call `engine.recoverInterruptedWork()` or start `FlutterSyncCoordinator` (it rec
 
 ## Conflict never clears
 
-Returning `.failure` on a 409 will not pause for UI resolution. Return `SyncStepResult.conflict(...)`, then `engine.resolveConflict(jobId, stepKey, resolution)`.
+Returning `.failure` on a 409 will not pause for UI resolution. Return `SyncStepResult.conflict(...)`, then `engine.resolveConflict(jobId, stepKey, resolution)` — or apply a reusable [merge policy](/guide/merge-policies) with `resolveConflictWithPolicy`.
 
 ## Drift: multiple databases warning in tests
 
